@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
+import "dotenv/config";
 import { string } from "zod";
-const JWT_SECRET = process.env.JWT_SECRET;
 
 declare global {
   namespace Express {
@@ -16,6 +16,7 @@ export const useMiddleware = (
   res: Response,
   next: NextFunction,
 ) => {
+  const JWT_SECRET = process.env.JWT_SECRET;
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     return res.status(401).json({
