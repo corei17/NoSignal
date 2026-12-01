@@ -225,7 +225,7 @@ app.post("/api/v1/brain/share", useMiddleware, async (req, res) => {
         message: "Share link created",
         shareLink: hash,
       });
-
+    } else {
       await LinkModel.deleteOne({
         userId: req.userId,
       });

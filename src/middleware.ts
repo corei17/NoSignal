@@ -42,6 +42,7 @@ export const useMiddleware = (
 
     next();
   } catch (err) {
+    console.error("JWT Verification error:", err);
     return res.status(401).json({
       message: "invalid or expired token",
     });
