@@ -21,6 +21,7 @@ const ContentSchema = new Schema({
   title: String,
   link: String,
   tags: [{ type: mongoose.Types.ObjectId, ref: "Tag" }],
+  labels: { type: [String], default: [] },
   type: String,
   userId: { type: mongoose.Types.ObjectId, ref: "User", required: true },
 });

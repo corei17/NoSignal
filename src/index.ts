@@ -113,6 +113,7 @@ app.post("/api/v1/content", useMiddleware, async (req, res) => {
     link: z.url(),
     type: z.string().min(1, "Type is required"),
     title: z.string().min(1, "Title is required"),
+    labels: z.array(z.string().trim().min(1)).max(20).default([]),
   });
 
   const result = ContentSchema.safeParse(req.body);
@@ -123,13 +124,14 @@ app.post("/api/v1/content", useMiddleware, async (req, res) => {
       errors: z.treeifyError(result.error).properties,
     });
   }
-  const { link, type, title } = result.data;
+  const { link, type, title, labels } = result.data;
 
   try {
     await ContentModel.create({
       link,
       type,
       title,
+      labels,
       userId: req.userId,
       tags: [],
     });
@@ -145,9 +147,9 @@ app.post("/api/v1/content", useMiddleware, async (req, res) => {
 
 app.get("/api/v1/content", useMiddleware, async (req, res) => {
   try {
-    const content = ContentModel.find({
+    const content = await ContentModel.find({
       userId: req.userId,
-    });
+    }).lean();
 
     return res.status(200).json({
       message: "Content fetched successfully",
